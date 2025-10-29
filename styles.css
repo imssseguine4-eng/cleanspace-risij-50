@@ -1,0 +1,425 @@
+/* Import Google Fonts: Lobster and Montserrat */
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;700&display=swap');
+
+/* --- CSS Variables for AuraBlog Theme --- */
+:root {
+    --primary-font: 'Montserrat', sans-serif;
+    --heading-font: 'Lobster', cursive;
+    --background-color: #fdfcfa;
+    --text-color: #4a4a4a;
+    --header-footer-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+
+    /* Vibrant Gradient Colors */
+    --gradient-start: #ff8c69; /* Coral */
+    --gradient-end: #ff6347; /* Tomato */
+    --gradient-hover-start: #ff6347;
+    --gradient-hover-end: #ff4500;
+    
+    --accent-color-1: #ff7f50; /* Coral Accent */
+    --accent-color-2: #4682b4; /* Steel Blue for contrast */
+
+    --card-bg-color: #ffffff;
+    --container-width: 1200px;
+}
+
+/* --- General Resets & Body Styling --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    color: var(--text-color);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    font-weight: normal; /* Lobster is already bold */
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.8rem; }
+h4 { font-size: 1.4rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--accent-color-1);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover, a:focus {
+    color: var(--gradient-hover-end);
+    text-decoration: underline;
+}
+
+/* --- Layout Containers --- */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        grid-template-columns: 3fr 1fr;
+    }
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background-color: var(--header-footer-bg);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.site-title {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.site-title a {
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    font-weight: bold;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus::after {
+    width: 100%;
+}
+
+/* Pure CSS Mobile Navigation */
+#nav-toggle {
+    display: none;
+}
+.nav-toggle-label {
+    display: none;
+    cursor: pointer;
+}
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background-color: var(--text-color);
+    height: 3px;
+    width: 25px;
+    border-radius: 2px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    content: '';
+    position: absolute;
+}
+.nav-toggle-label span::before { top: -8px; }
+.nav-toggle-label span::after { top: 8px; }
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem;
+    border-radius: 0 0 15px 15px;
+    margin: 0 auto 2rem;
+    width: 100%;
+}
+.hero h1 {
+    color: white;
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 1rem auto 0;
+}
+
+/* --- Article Grid & Cards --- */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.article-card {
+    background-color: var(--card-bg-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+.card-image-placeholder {
+    height: 180px;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+.card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.card-content h3 {
+    min-height: 56px; /* Ensure consistent title height */
+    margin-top: 0;
+}
+.card-content h3 a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+.card-content h3 a:hover {
+    color: var(--accent-color-1);
+}
+.card-content p {
+    flex-grow: 1;
+}
+.read-more-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+.read-more-btn:hover {
+    background: linear-gradient(45deg, var(--gradient-hover-start), var(--gradient-hover-end));
+    box-shadow: 0 4px 10px rgba(255, 99, 71, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* --- Sidebar --- */
+.sidebar .widget {
+    background-color: var(--card-bg-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+.widget-title {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--accent-color-1);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+.widget ul {
+    list-style: none;
+}
+.widget ul li {
+    margin-bottom: 0.75rem;
+}
+.widget ul li a::before {
+    content: '→';
+    margin-right: 0.5rem;
+    color: var(--accent-color-1);
+}
+
+/* --- Article Page --- */
+.article-full .article-header-image {
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.article-meta {
+    margin-bottom: 1.5rem;
+    color: #777;
+    font-size: 0.9rem;
+}
+.article-meta span {
+    margin-right: 1.5rem;
+}
+blockquote {
+    border-left: 4px solid var(--accent-color-1);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    background-color: #fff9f7;
+    border-radius: 0 5px 5px 0;
+    padding: 1rem 1.5rem;
+}
+.cta-section {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    margin: 2rem 0;
+}
+.cta-section h2 {
+    color: white;
+}
+.cta-btn {
+    display: inline-block;
+    background-color: white;
+    color: var(--accent-color-1);
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+.cta-btn:hover {
+    background-color: var(--background-color);
+    transform: scale(1.05);
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--header-footer-bg);
+    color: #777;
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 991px) {
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--header-footer-bg);
+        border-top: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .nav-toggle-label {
+        display: block;
+    }
+    #nav-toggle:checked ~ .main-nav {
+        display: flex;
+    }
+    #nav-toggle:checked + .nav-toggle-label span {
+        background-color: transparent;
+    }
+    #nav-toggle:checked + .nav-toggle-label span::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    #nav-toggle:checked + .nav-toggle-label span::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    .hero h1 { font-size: 2.8rem; }
+    .article-full .article-header-image { height: 250px; }
+}
+
+/* Accessibility */
+a:focus, button:focus, input:focus {
+    outline: 2px solid var(--accent-color-2);
+    outline-offset: 2px;
+}
